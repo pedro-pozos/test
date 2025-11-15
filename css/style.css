@@ -1,0 +1,170 @@
+/* ======================================= */
+/* Hoja de Estilos CSS: Engranajes Animados */
+/* ======================================= */
+
+/* 1. Variables CSS para fácil personalización */
+
+:root {
+    --gear-color: #090713bd;       /* Color base del metal */
+    --shadow-color: rgba(251, 253, 255, 0.7);
+    --bg-color: #000000;         /* Fondo oscuro para contraste */
+    --duration-slow: 60s;
+    --duration-medium: 40s;
+    --duration-fast: 20s;
+}
+
+/* 2. Keyframes 3D para rotación suave (aceleración por hardware) */
+@keyframes rotate-clockwise {
+    from { transform: rotate(0deg) translateZ(0); }
+    to { transform: rotate(360deg) translateZ(0); }
+}
+
+@keyframes rotate-counter-clockwise {
+    from { transform: rotate(0deg) translateZ(0); }
+    to { transform: rotate(-360deg) translateZ(0); }
+}
+
+/* 3. Estilo del Cuerpo y Contenedor Principal */
+body {
+    background-color: rgb(255, 246, 246); 
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Oculta partes de los engranes que se salgan */
+    position: relative;
+    font-family: Arial, sans-serif;
+}
+
+/* Contenedor de engranes (el lienzo de la animación) */
+.gear-container {
+    position: fixed; /* Fijo para que no se mueva con el scroll */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; /* Fondo, debajo del contenido */
+    pointer-events: none;
+}
+
+/* 4. Estilo de Engrane Base (El círculo metálico) */
+.gear {
+    position: absolute;
+    border-radius: 50%;
+    /* Efecto metálico con sombra interna y externa */
+    background: var(--gear-color);
+    box-shadow: 0 0 15px var(--shadow-color) inset, 0 0 5px rgba(255, 255, 255, 0.2);
+    /* Propiedades base de la animación */
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+/* Pseudo-elemento para el agujero central */
+.gear::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 20%;
+    width: 60%;
+    height: 60%;
+    border-radius: 50%;
+    box-sizing: border-box;
+    /* Oscurecer el centro */
+    background: var(--bg-color);
+    box-shadow: 0 0 5px var(--shadow-color);
+}
+
+/* Pseudo-elemento para simular los dientes (usando un borde punteado) */
+.gear::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    box-sizing: border-box;
+    border: 10px dotted rgba(0, 0, 0, 0.4); 
+    opacity: 0.8;
+}
+
+/* 5. Posicionamiento y Animación de cada Engrane */
+
+/* Engrane GRANDE - Lento */
+#gear-1 {
+    width: 450px;
+    height: 450px;
+    top: -100px;
+    right: 15%;
+    animation-name: rotate-clockwise; 
+    animation-duration: var(--duration-slow);
+    opacity: 0.1; /* Baja opacidad para que sea un fondo sutil */
+}
+
+/* Engrane MEDIANO - Antihorario */
+#gear-2 {
+    width: 250px;
+    height: 250px;
+    bottom: 5%;
+    left: 5%;
+    animation-name: rotate-counter-clockwise; 
+    animation-duration: var(--duration-medium);
+    opacity: 0.15;
+}
+
+/* Engrane PEQUEÑO - Rápido */
+#gear-3 {
+    width: 900px;
+    height: 900px;
+    top: 30%;
+    right: 10%;
+    animation-name: rotate-clockwise; 
+    animation-duration: var(--duration-fast);
+    opacity: 0.2;
+}
+
+/* Engrane MEDIANO 2 - Horario */
+#gear-4 {
+    width: 300px;
+    height: 300px;
+    top: 10%;
+    left: 40%;
+    animation-name: rotate-clockwise; 
+    animation-duration: var(--duration-medium);
+    opacity: 0.12;
+}
+#gear-5 {
+    width: 700px;
+    height: 700px;
+    top: -150px;
+    left: -50px;
+    animation-name: rotate-clockwise; 
+    animation-duration: var(--duration-medium);
+    opacity: 0.12;
+}
+#gear-6 {
+    width: 500px;
+    height: 500px;
+    top: 40%;
+    left: 20%;
+    animation-name: rotate-clockwise; 
+    animation-duration: var(--duration-fast);
+    opacity: 0.12;
+}
+#gear-7 {
+    width: 400px;
+    height: 400px;
+    top: 40%;
+    left: 80%;
+    animation-name: rotate-clockwise; 
+    animation-duration: var(--duration-medium);
+    opacity: 0.12;
+}
+
+/* 6. Estilo para el Contenido de la Página (debe estar encima) */
+.content-wrapper {
+    position: relative;
+    z-index: 10; 
+    color: rgb(12, 0, 0); 
+    /* Padding para que el contenido no toque los bordes */
+    padding: 20px; 
+}
+
